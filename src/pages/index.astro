@@ -1,0 +1,56 @@
+---
+import '../styles/site.css';
+import { SITE, DESK, WORK, PORTFOLIO, HOBBIES, HI } from '../data/content.js';
+const schema = { '@context': 'https://schema.org', '@type': 'Person', name: 'Joshua Hook', alternateName: 'Josh Hook', url: Astro.site.href, sameAs: [SITE.linkedin, SITE.github, 'https://www.zpln.io'] };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{SITE.title}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={SITE.desc} />
+  <link rel="canonical" href={Astro.site.href} />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content={SITE.title} />
+  <meta property="og:description" content={SITE.desc} />
+  <meta property="og:url" content={Astro.site.href} />
+  <meta name="theme-color" content="#ffc53d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;800&display=swap" />
+</head>
+<body>
+<svg id="cable" aria-hidden="true"><path /><path /></svg>
+<header id="top">
+  <div class="hello"><h1>{SITE.hello}</h1><p>{SITE.intro}</p>{SITE.open && <a class="open" href="#hi">{SITE.open}</a>}</div>
+  <nav aria-label="Sections">
+    {DESK.map(d => <a class={d.k} href={`#${d.to}`}><i data-doodle={d.k}>{d.k === 'monitor' && <><b data-doodle="brain"></b><b data-doodle="dino"></b></>}</i><span>{d.n}</span></a>)}
+  </nav>
+</header>
+<main>
+  <section id="work">
+    <h2>{WORK.heading}</h2>
+    <ol>{WORK.jobs.map(j => <li><u class="knot"></u><div class="when"><time>{j.when}</time></div><div><h3>{j.role}</h3><p class="where">{j.where}</p><p class="lead">{j.lead}</p>{j.more && <p>{j.more}</p>}</div></li>)}</ol>
+    <dl>{WORK.school.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  </section>
+  <section id="portfolio" aria-label="Portfolio">
+    {PORTFOLIO.map(p => <article style={`background:${p.c};color:${p.ink};--fill:#fff`}>
+      <div><h2>{p.n}</h2><p class="lead">{p.lead}</p><p>{p.more}</p><a class="go" href={p.url}>{p.go}</a></div>
+      <i data-doodle={p.k}></i>
+    </article>)}
+  </section>
+  <section id="hobbies">
+    <h2>{HOBBIES.heading}</h2>
+    <ul>{HOBBIES.list.map(h => <li style={`--fill:${h.c}`}><i data-doodle={h.k}></i><h3>{h.n}</h3><p>{h.more}</p>{h.url && <a href={h.url}>{h.go}</a>}</li>)}</ul>
+  </section>
+</main>
+<footer id="hi">
+  <div><h2>{HI.heading}</h2><p class="lead">{HI.lead}</p><a class="go" href={`mailto:${SITE.mail}`}>{SITE.mail}</a></div>
+  <i data-doodle="mail"></i>
+  <p class="end"><a href={SITE.linkedin}>LinkedIn</a><a href={SITE.github}>GitHub</a><a href="#top">Back to the desk</a></p>
+</footer>
+<script>import '../scripts/site.js';</script>
+</body>
+</html>

@@ -56,9 +56,9 @@ export const PORTFOLIO=[
 export const HOBBIES={
  heading:'After hours',
  list:[
-  {k:'rack',n:'The homelab',more:'Unraid, Docker and virtual machines, all running at home. When something breaks, I file the ticket and I close the ticket.',c:'#8fd3ff'},
-  {k:'pad',n:'Games',more:'I play them, and now I’ve made one. In Pizza Party, an exhausted raccoon fights his boss over pizza.',c:'#ff7a55',url:'https://pizzaparty.fyi',go:'Play Pizza Party'},
-  {k:'window',n:'Linux tinkering',more:'I couldn’t leave my desktop alone, so I wrote GNOME extensions for it. One opens my homelab. One tells me how much AI I have left.',c:'#7fdcb5',url:'https://github.com/Ganzuelo',go:'See them on GitHub'}
+  {k:'rack',n:'The homelab',more:'Docker, virtualization, networking and a media server, all running at home. When something breaks, I file the ticket and I close the ticket.',c:'#8fd3ff'},
+  {k:'pad',n:'Games',more:'I play FPS games and Minecraft. I also made a game of my own. In Pizza Party, an exhausted raccoon fights his boss over pizza.',c:'#ff7a55',url:'https://pizzaparty.fyi',go:'Play Pizza Party'},
+  {k:'window',n:'Trying new tech',more:'New operating systems, new apps, anything I haven’t used before. I’ll install it just to poke around and see how it works.',c:'#7fdcb5'}
  ]
 };
 export const HI={heading:'Say hi.',lead:'Got an interesting problem, or a good game to recommend?'};

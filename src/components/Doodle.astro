@@ -1,0 +1,12 @@
+---
+import { BOX, ink } from '../data/doodles.js';
+const { name, as: Tag = 'i' } = Astro.props;
+---
+<Tag data-doodle={name}>
+  <svg class="d" viewBox={BOX[name] || '0 0 200 200'} aria-hidden="true">
+    {ink[name].map(({first, color, moving}) => (
+      <path d={first} class={color} data-moving={moving} transform={color === 'f' ? 'translate(5 4)' : undefined} />
+    ))}
+  </svg>
+  <slot />
+</Tag>
